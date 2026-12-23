@@ -62,8 +62,9 @@
 
   <section>
     <h2>Use it</h2>
-    <p>Varve is a proof of concept: <a href="https://github.com/creationix/varve/blob/main/varve.ts">one TypeScript file</a> with no dependencies. Copy it into your project.</p>
-    <pre>import { decode, encode } from './varve.ts'
+    <p>Varve is a proof of concept: <a href="https://github.com/creationix/varve/blob/main/varve.ts">one TypeScript file</a> with no dependencies. It needs Bun or a bundler.</p>
+    <pre>bun add @creationix/varve</pre>
+    <pre>import { decode, encode } from '@creationix/varve'
 
 const first = encode({ version: 1, files: ['a.js', 'b.js'] })
 decode(first).version // 1

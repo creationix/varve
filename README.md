@@ -17,10 +17,14 @@ Try it in the [online converter](https://varve.revision.site/convert), which run
 
 ## Library
 
-`varve.ts` is a proof of concept in one file, with no dependencies.
+```sh
+bun add @creationix/varve
+```
+
+The package is one TypeScript file with no dependencies, so it needs Bun or a bundler. It's a proof of concept.
 
 ```ts
-import { decode, encode } from './varve.ts';
+import { decode, encode } from '@creationix/varve';
 
 const first = encode({ version: 1, files: ['a.js', 'b.js'] });
 decode(first); // the last line is the root

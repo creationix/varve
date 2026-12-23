@@ -1,0 +1,22 @@
+{
+  "name": "@creationix/varve",
+  "version": "0.1.0",
+  "description": "A lazy-loaded, append-only JSON Lines format: each version of a document is a few more lines",
+  "keywords": ["json", "jsonl", "append-only", "deduplication", "versioning", "serialization"],
+  "type": "module",
+  "main": "varve.ts",
+  "exports": {
+    ".": "./varve.ts"
+  },
+  "files": ["varve.ts"],
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "MIT",
+  "author": "Tim Caswell",
+  "homepage": "https://varve.revision.site",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/creationix/varve.git"
+  }
+}
