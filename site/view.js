@@ -1,4 +1,4 @@
-// Shows JSON and D2 in colour, D2 as a listing with its line numbers, and links
+// Shows JSON and Varve in colour, Varve as a listing with its line numbers, and links
 // each pointer to its line.
 import { scan } from '/scan.js'
 
@@ -24,7 +24,7 @@ function paint(text) {
 
 export const colour = text => paint(text) ?? escapeHtml(text)
 
-/** D2 as numbered rows. notes holds a remark for each line, if there are any. */
+/** Varve as numbered rows. notes holds a remark for each line, if there are any. */
 export function listing(text, notes = []) {
   return colour(text).split('\n').map((line, i) =>
     `<div class="row" data-line="${i + 1}"><span>${line}${notes[i] ? ` <i class="remark">${escapeHtml(notes[i])}</i>` : ''}</span></div>`).join('')

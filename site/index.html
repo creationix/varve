@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>D2: JSON you only add to</title>
+<title>Varve: JSON you only add to</title>
 <meta name="description" content="A JSON Lines format where a new version of a large document is a few more lines at the end, and a reader parses only the lines it needs.">
 </head>
 <body class="fanfold">
 <header class="bar">
-  <a class="brand" href="/"><img src="/icons/mark.svg" alt="" width="32" height="32">D2</a>
-  <nav><a href="/convert">Converter</a><a href="/format.md">Format</a><a href="https://github.com/creationix/d2">GitHub</a></nav>
+  <a class="brand" href="/"><img src="/icons/mark.svg" alt="" width="32" height="32">Varve</a>
+  <nav><a href="/convert">Converter</a><a href="/format.md">Format</a><a href="https://github.com/creationix/varve">GitHub</a></nav>
 </header>
 <main class="home">
   <section class="intro">
     <h1>JSON you only add to</h1>
-    <p>D2 puts a document on numbered lines that point to each other. A new version is a few more lines at the end, so every line you've already sent, cached or stored stays good.</p>
+    <p>Varve puts a document on numbered lines that point to each other. A new version is a few more lines at the end, so every line you've already sent, cached or stored stays good.</p>
     <p class="actions"><a class="button" href="/convert">Convert a document</a> <a href="/format.md">Read the format</a></p>
   </section>
 
@@ -28,6 +28,11 @@
     <p id="size" class="size" role="status"></p>
     <div class="paper" id="paper"></div>
     <p id="said" class="said">The underlined numbers are pointers. Point at one, or tap it, to see the line it means. Faded lines aren't used by the version you're looking at.</p>
+  </section>
+
+  <section>
+    <h2>Named for mud</h2>
+    <p>A varve is the layer of sediment a lake lays down in a year. Geologists count them to put a date on things. A Varve document grows the same way: each version is a new layer, and the ones below it never change.</p>
   </section>
 
   <section>
@@ -52,13 +57,13 @@
 
   <section>
     <h2>When to use something else</h2>
-    <p>If a document is small, or you always read all of it, plain JSON with compression is simpler. If you want repeats removed from a single document, try <a href="https://ddj.revision.site">dd-json</a>. D2 is for large data that's published again and again, such as deployment manifests on a CDN.</p>
+    <p>If a document is small, or you always read all of it, plain JSON with compression is simpler. If you want repeats removed from a single document, try <a href="https://ddj.revision.site">dd-json</a>. Varve is for large data that's published again and again, such as deployment manifests on a CDN.</p>
   </section>
 
   <section>
     <h2>Use it</h2>
-    <p>D2 is a proof of concept: <a href="https://github.com/creationix/d2/blob/main/d2.ts">one TypeScript file</a> with no dependencies. Copy it into your project.</p>
-    <pre>import { decode, encode } from './d2.ts'
+    <p>Varve is a proof of concept: <a href="https://github.com/creationix/varve/blob/main/varve.ts">one TypeScript file</a> with no dependencies. Copy it into your project.</p>
+    <pre>import { decode, encode } from './varve.ts'
 
 const first = encode({ version: 1, files: ['a.js', 'b.js'] })
 decode(first).version // 1

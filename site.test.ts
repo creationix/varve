@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { decode, encode } from './d2.ts';
+import { decode, encode } from './varve.ts';
 // @ts-ignore: plain JavaScript
 import { expandedSize, kindOf, reach, scan } from './site/scan.js';
 
@@ -23,7 +23,7 @@ test('scan finds the pointers, and what each version uses', () => {
   const base = encode({ files });
   const text = encode({ files: files.slice(1) }, { base });
   const { kind, lines } = scan(text);
-  expect(kind).toBe('d2');
+  expect(kind).toBe('varve');
   expect(lines.map((line: any) => text.slice(line.start, line.end))).toEqual(
     text.split('\n'),
   );
@@ -37,14 +37,14 @@ test('scan finds the pointers, and what each version uses', () => {
   }
 });
 
-test('JSON and D2 are told apart', () => {
+test('JSON and Varve are told apart', () => {
   const value = { files };
   expect(kindOf(JSON.stringify(value))).toBe('json');
   expect(kindOf(JSON.stringify(value, null, 2))).toBe('json');
   expect(kindOf('[1,\n2')).toBe('json');
-  expect(kindOf(encode(value))).toBe('d2');
-  expect(kindOf(`${encode(value).replaceAll('\n', '\r\n')}\r\n`)).toBe('d2');
-  // D2 of one line means the same as JSON
+  expect(kindOf(encode(value))).toBe('varve');
+  expect(kindOf(`${encode(value).replaceAll('\n', '\r\n')}\r\n`)).toBe('varve');
+  // Varve of one line means the same as JSON
   for (const one of ['a', 5, null, [], {}, ['a', true]])
     expect(encode(one)).toBe(JSON.stringify(one));
 });

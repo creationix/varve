@@ -8,7 +8,7 @@
 <script type="module">
 import { colour, listing } from '/view.js'
 for (const code of document.querySelectorAll('.language-json')) code.innerHTML = colour(code.textContent)
-// The D2 examples number their lines in comments, which the listing does by itself
+// The Varve examples number their lines in comments, which the listing does by itself
 for (const code of document.querySelectorAll('.language-jsonc')) {
   const lines = code.textContent.trimEnd().split('\n').map(line => line.match(/^(.*?)(?:\s+\/\/ (?:\d+(?:: | - ))?(.*))?$/))
   const paper = document.createElement('div')
@@ -20,8 +20,8 @@ for (const code of document.querySelectorAll('.language-jsonc')) {
 </head>
 <body>
 <header class="bar">
-  <a class="brand" href="/"><img src="/icons/mark.svg" alt="" width="32" height="32">D2</a>
-  <nav><a href="/convert">Converter</a><a href="/format.md" aria-current="page">Format</a><a href="https://github.com/creationix/d2">GitHub</a></nav>
+  <a class="brand" href="/"><img src="/icons/mark.svg" alt="" width="32" height="32">Varve</a>
+  <nav><a href="/convert">Converter</a><a href="/format.md" aria-current="page">Format</a><a href="https://github.com/creationix/varve">GitHub</a></nav>
 </header>
 <div class="doc">
 <aside><nav aria-label="On this page">{{toc}}</nav></aside>

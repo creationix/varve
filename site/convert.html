@@ -3,29 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>D2 converter</title>
-<meta name="description" content="Convert between JSON and D2, and see which lines are used more than once. Runs in your browser.">
+<title>Varve converter</title>
+<meta name="description" content="Convert between JSON and Varve, and see which lines are used more than once. Runs in your browser.">
 </head>
 <body class="app">
 <header class="bar">
-  <a class="brand" href="/"><img src="/icons/mark.svg" alt="" width="32" height="32">D2</a>
-  <nav><a href="/convert" aria-current="page">Converter</a><a href="/format.md">Format</a><a href="https://github.com/creationix/d2">GitHub</a></nav>
+  <a class="brand" href="/"><img src="/icons/mark.svg" alt="" width="32" height="32">Varve</a>
+  <nav><a href="/convert" aria-current="page">Converter</a><a href="/format.md">Format</a><a href="https://github.com/creationix/varve">GitHub</a></nav>
 </header>
 <main class="convert" id="drop">
-  <h1 class="hidden">D2 converter</h1>
+  <h1 class="hidden">Varve converter</h1>
   <section class="pane" aria-label="Input">
     <div class="tools">
-      <h2>JSON or D2</h2>
+      <h2>JSON or Varve</h2>
       <button type="button" id="open">Open file…</button>
       <input type="file" id="file" hidden>
     </div>
-    <textarea id="input" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="JSON or D2"></textarea>
+    <textarea id="input" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="JSON or Varve"></textarea>
     <p class="note">Your document stays in this browser.</p>
   </section>
   <section class="pane" aria-label="Output">
     <div class="tools">
       <div class="tabs" role="radiogroup" aria-label="Output format">
-        <label><input type="radio" name="view" value="d2" checked><span>D2</span></label>
+        <label><input type="radio" name="view" value="varve" checked><span>Varve</span></label>
         <label><input type="radio" name="view" value="json"><span>JSON</span></label>
         <label><input type="radio" name="view" value="reused"><span>Reused</span></label>
       </div>

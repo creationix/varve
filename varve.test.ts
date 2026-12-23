@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
-import { decode, encode } from './d2.ts';
+import { decode, encode } from './varve.ts';
 
 const fixture = (name: string) =>
   readFileSync(new URL(`fixtures/${name}`, import.meta.url), 'utf8');
@@ -36,7 +36,7 @@ function randomValue(depth = 0): unknown {
 }
 
 test('the fixture decodes to its JSON', () => {
-  expect(decode(fixture('baby-outputs-tree.d2.jsonl'))).toEqual(
+  expect(decode(fixture('baby-outputs-tree.vrv'))).toEqual(
     JSON.parse(fixture('baby-outputs-tree.json')),
   );
 });
@@ -45,8 +45,8 @@ test("the README's example decodes to its JSON", () => {
   const readme = readFileSync(new URL('README.md', import.meta.url), 'utf8');
   const part = readme.slice(readme.indexOf('### Full Serialization Doc'));
   const [, json] = part.match(/```json\n([^`]+)```/) ?? [];
-  const [, d2] = part.match(/```jsonc\n([^`]+)```/) ?? [];
-  expect(decode(d2.replace(/ +\/\/ .*$/gm, ''))).toEqual(JSON.parse(json));
+  const [, varve] = part.match(/```jsonc\n([^`]+)```/) ?? [];
+  expect(decode(varve.replace(/ +\/\/ .*$/gm, ''))).toEqual(JSON.parse(json));
 });
 
 test('values survive, at every threshold', () => {

@@ -1,6 +1,6 @@
 // The home page's example: a document whose versions are printed one after the
 // other. The newest is what's in the box, as it's typed.
-import { decode, encode } from '/lib/d2.ts'
+import { decode, encode } from '/lib/varve.ts'
 import { reach, scan } from '/scan.js'
 import { editable, linkPointers, listing } from '/view.js'
 
@@ -30,7 +30,7 @@ const reset = linkPointers($('paper'), line => JSON.stringify(decode(text, line)
 
 function draw() {
   const all = [...roots, countLines(text)]
-  const { lines } = scan(text, undefined, 'd2')
+  const { lines } = scan(text, undefined, 'varve')
   const uses = reach(lines, all[shown])
   $('paper').innerHTML = listing(text)
   for (const row of $('paper').children) {

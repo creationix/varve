@@ -11,12 +11,12 @@ const start = readme.indexOf('\n## Part 1: ');
 if (start < 0) throw new Error('README.md needs a "## Part 1: " heading');
 
 const files: Record<string, string> = {
-  'site/lib/d2.ts': read('d2.ts'),
+  'site/lib/varve.ts': read('varve.ts'),
   'site/format.md': `---
-description: How D2 puts JSON on numbered lines, and how new versions are added and stored.
+description: How Varve puts JSON on numbered lines, and how new versions are added and stored.
 ---
 
-# The D2 format
+# The Varve format
 
 <!-- Made from README.md by scripts/sync-site.ts: change it there. -->
 ${readme.slice(start)}`,

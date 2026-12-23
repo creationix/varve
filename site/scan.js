@@ -1,4 +1,4 @@
-// Reads JSON or D2 strictly, and says where a mistake is. In D2 it also finds
+// Reads JSON or Varve strictly, and says where a mistake is. In Varve it also finds
 // the pointers. It has no DOM in it, or dependencies.
 
 /** @typedef {{start:number,end:number,to:number[],uses:number}} Line Where a line is, the lines it points to, and how many pointers it has */
@@ -19,20 +19,20 @@ export class ScanError extends Error {
 const parses = text => { try { JSON.parse(text); return true } catch { return false } }
 
 /**
- * No text is both: D2 of more than one line isn't one JSON value, and D2 of one
+ * No text is both: Varve of more than one line isn't one JSON value, and Varve of one
  * line has nothing to point to, so it's JSON that means the same.
- * @returns {'json'|'d2'}
+ * @returns {'json'|'varve'}
  */
 export function kindOf(text) {
   if (parses(text)) return 'json'
   const lines = text.trimEnd().split('\n')
-  return lines.length > 1 && parses(lines[0]) ? 'd2' : 'json'
+  return lines.length > 1 && parses(lines[0]) ? 'varve' : 'json'
 }
 
 /**
  * @param {string} text
  * @param {OnToken} [on]
- * @returns {{kind:'json'|'d2', lines:Line[], inexact:number}} lines is empty for JSON. inexact counts the numbers JavaScript can't hold exactly
+ * @returns {{kind:'json'|'varve', lines:Line[], inexact:number}} lines is empty for JSON. inexact counts the numbers JavaScript can't hold exactly
  */
 export function scan(text, on = () => {}, kind = kindOf(text)) {
   /** @type {Line[]} */
@@ -52,7 +52,7 @@ export function scan(text, on = () => {}, kind = kindOf(text)) {
   for (const line of lines) value(line.start, line.end, /[ \t\r]*/y, line)
   return { kind, lines, inexact }
 
-  /** Reads the one value from pos to end. In D2, line is the line it's on. */
+  /** Reads the one value from pos to end. In Varve, line is the line it's on. */
   function value(pos, end, space, line) {
     const fail = (message, at = pos) => { throw new ScanError(message, text, at) }
     const found = () => pos < end ? `found ${JSON.stringify(String.fromCodePoint(text.codePointAt(pos)))}` : `the ${line ? 'line' : 'document'} ends`

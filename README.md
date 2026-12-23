@@ -1,9 +1,11 @@
 
-# D2: A Lazy-Loaded, Append-Only JSONL Format
+# Varve: A Lazy-Loaded, Append-Only JSONL Format
 
 This document describes a serialization format and a corresponding storage architecture designed for efficiently distributing large, versioned datasets to numerous consumers in a cache-friendly manner. The primary use case is for publishing data like deployment manifests to a CDN.
 
-Try it in the [online converter](https://d2.revision.site/convert), which runs in your browser.
+A varve is the layer of sediment a lake lays down in a year. A document grows the same way: each version is a new layer, and the ones below it never change.
+
+Try it in the [online converter](https://varve.revision.site/convert), which runs in your browser.
 
 ### Core Goals of the Design
 
@@ -15,10 +17,10 @@ Try it in the [online converter](https://d2.revision.site/convert), which runs i
 
 ## Library
 
-`d2.ts` is a proof of concept in one file, with no dependencies.
+`varve.ts` is a proof of concept in one file, with no dependencies.
 
 ```ts
-import { decode, encode } from './d2.ts';
+import { decode, encode } from './varve.ts';
 
 const first = encode({ version: 1, files: ['a.js', 'b.js'] });
 decode(first); // the last line is the root
@@ -32,7 +34,7 @@ decode(second, first.split('\n').length); // the first version is still there
 
 The format is a variant of JSON Lines (JSONL) with specific rules for data representation and linking.
 
- 1. **Base Format**: The file is a standard JSONL document where each line is a valid JSON value.
+ 1. **Base Format**: The file is a standard JSONL document where each line is a valid JSON value. Its extension is `.vrv`.
  2. **Pointers**: In objects and arrays, any value that is a `number` is interpreted as a 1-based line number pointer to another line in the document. This enables lazy-loading and aggressive deduplication of any JSON value (strings, numbers, objects, arrays).
  3. **Compact Object Representation**: To reduce key repetition, an array can represent an object. If an array's first element is a negative number (e.g., `-2`), it signifies that `2` is a pointer to line `2` containing an array of key strings. The subsequent elements in the current array are the values corresponding to those keys.
  4. **Root Node**: The last line of the logical document represents the root node.
@@ -94,7 +96,7 @@ A slightly larger example of encoding can be done with this manifest for two sta
   ] }
 ```
 
-This is one possible encoding using the D2 format:
+This is one possible encoding using the Varve format:
 
 ```jsonc
 1                                                   // 1 - number
@@ -117,26 +119,26 @@ The initial version of the document contains 6317 lines and we are storing this 
 
 The following files would be written:
 
-- `/:project_id/manifest/1000.d2.jsonl` - lines 1-1000
-- `/:project_id/manifest/2000.d2.jsonl` - lines 1001-2000
-- `/:project_id/manifest/3000.d2.jsonl` - lines 2001-3000
-- `/:project_id/manifest/4000.d2.jsonl` - lines 3001-4000
-- `/:project_id/manifest/5000.d2.jsonl` - lines 4001-5000
-- `/:project_id/manifest/6000.d2.jsonl` - lines 5001-6000
-- `/:project_id/manifest/6317.d2.jsonl` - lines 6001-6317
+- `/:project_id/manifest/1000.vrv` - lines 1-1000
+- `/:project_id/manifest/2000.vrv` - lines 1001-2000
+- `/:project_id/manifest/3000.vrv` - lines 2001-3000
+- `/:project_id/manifest/4000.vrv` - lines 3001-4000
+- `/:project_id/manifest/5000.vrv` - lines 4001-5000
+- `/:project_id/manifest/6000.vrv` - lines 5001-6000
+- `/:project_id/manifest/6317.vrv` - lines 6001-6317
 
 ### Incremental Update 1
 
 Then an incremental update to the dataset which resulted in 423 new lines being added is made.  One new file is created.
 
-- `/:project_id/manifest/6740.d2.jsonl` - lines 6001-6740
+- `/:project_id/manifest/6740.vrv` - lines 6001-6740
 
 ### Incremental Update 2
 
 Then another change adds 833 lines creating two more new files.
 
-- `/:project_id/manifest/7000.d2.jsonl` - this block is finally full
-- `/:project_id/manifest/7573.d2.jsonl` - lines 7001-7573
+- `/:project_id/manifest/7000.vrv` - this block is finally full
+- `/:project_id/manifest/7573.vrv` - lines 7001-7573
   
 As you can see, each incremental update only adds new lines for the paths in the prefix trie that are actually changed.  Then the on-disk representation writes only those new lines plus any lines already written to the current block that is not full yet.
 

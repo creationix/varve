@@ -46,8 +46,8 @@ Fetch only relevant guides with `curl -fsSL` before the work.
 
 ## This project
 
-- `d2.ts` is the library, `site/` the website at d2.revision.site. There's no npm package.
-- `site/lib/d2.ts` and `site/format.md` are copies, of `d2.ts` and the README from "Part 1" on. Change the originals, then run `bun scripts/sync-site.ts`. `site.test.ts` fails if they differ.
-- D2 isn't a superset of JSON: `[1]` is a pointer in D2. `kindOf` in `site/scan.js` tells them apart, and no text is both.
-- Tests: `bun test`. `bun bench.ts` tries every threshold on the fixtures, and rewrites their `.d2.jsonl`. The larger fixtures aren't in the repository.
+- `varve.ts` is the library, `site/` the website at varve.revision.site. There's no npm package.
+- `site/lib/varve.ts` and `site/format.md` are copies, of `varve.ts` and the README from "Part 1" on. Change the originals, then run `bun scripts/sync-site.ts`. `site.test.ts` fails if they differ.
+- Varve isn't a superset of JSON: `[1]` is a pointer in Varve. `kindOf` in `site/scan.js` tells them apart, and no text is both.
+- Tests: `bun test`. `bun bench.ts` tries every threshold on the fixtures, and rewrites their `.vrv`. The larger fixtures aren't in the repository.
 - The look is green-bar printer paper. The site is mostly text: pinch zoom stays on.
