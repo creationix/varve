@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="{{description}}">
+<title>{{title}}</title>
+<script type="module">
+import { colour, listing } from '/view.js'
+for (const code of document.querySelectorAll('.language-json')) code.innerHTML = colour(code.textContent)
+// The D2 examples number their lines in comments, which the listing does by itself
+for (const code of document.querySelectorAll('.language-jsonc')) {
+  const lines = code.textContent.trimEnd().split('\n').map(line => line.match(/^(.*?)(?:\s+\/\/ (?:\d+(?:: | - ))?(.*))?$/))
+  const paper = document.createElement('div')
+  paper.className = 'paper'
+  paper.innerHTML = listing(lines.map(line => line[1]).join('\n'), lines.map(line => line[2]))
+  code.closest('pre').replaceWith(paper)
+}
+</script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/"><img src="/icons/mark.svg" alt="" width="32" height="32">D2</a>
+  <nav><a href="/convert">Converter</a><a href="/format.md" aria-current="page">Format</a><a href="https://github.com/creationix/d2">GitHub</a></nav>
+</header>
+<div class="doc">
+<aside><nav aria-label="On this page">{{toc}}</nav></aside>
+<main>{{content}}</main>
+</div>
+</body>
+</html>

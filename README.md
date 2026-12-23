@@ -3,6 +3,8 @@
 
 This document describes a serialization format and a corresponding storage architecture designed for efficiently distributing large, versioned datasets to numerous consumers in a cache-friendly manner. The primary use case is for publishing data like deployment manifests to a CDN.
 
+Try it in the [online converter](https://d2.revision.site/convert), which runs in your browser.
+
 ### Core Goals of the Design
 
  - **Efficient Random Access**: Allow consumers to parse only the necessary parts of a large dataset without reading the entire file.
@@ -10,6 +12,21 @@ This document describes a serialization format and a corresponding storage archi
  - **Cache-Friendly Incremental Updates**: Enable consumers to fetch only the delta when a new version of the dataset is published.
  - **Atomic Version Switching**: Allow for instantaneous activation or rollback of dataset versions.
  - **Mostly Human Readable**: This is about as human readable as possible while still retaining properties of general purpose deduplication and random access.
+
+## Library
+
+`d2.ts` is a proof of concept in one file, with no dependencies.
+
+```ts
+import { decode, encode } from './d2.ts';
+
+const first = encode({ version: 1, files: ['a.js', 'b.js'] });
+decode(first); // the last line is the root
+
+// Appends the lines a new version needs, and keeps the ones before them
+const second = encode({ version: 2, files: ['a.js', 'b.js'] }, { base: first });
+decode(second, first.split('\n').length); // the first version is still there
+```
 
 ## Part 1: The Serialization Format
 
@@ -53,7 +70,7 @@ The format is intended to be used with an immutable, append-only storage model t
 
 ## Examples
 
-### Full Serilization Doc
+### Full Serialization Doc
 
 A slightly larger example of encoding can be done with this manifest for two static files.
 
@@ -86,7 +103,7 @@ This is one possible encoding using the D2 format:
 [-3,"file","index.html","text/html; charset=utf-8"] // 4 - typed object
 ["type","name","children"]                          // 5 - schema
 [-5,2,"add-ons",[4]]                                // 6 - typed object
-[-5,2,"bugs-and-requests",4]                        // 7 - typed object
+[-5,2,"bugs-and-requests",[4]]                      // 7 - typed object
 {"version":1,"children":[6,7]}                      // 8 - root object
 ```
 
@@ -101,11 +118,11 @@ The initial version of the document contains 6317 lines and we are storing this 
 The following files would be written:
 
 - `/:project_id/manifest/1000.d2.jsonl` - lines 1-1000
-- `/:project_id/manifest/2000.d2.jsonl` - lines 2001-3000
-- `/:project_id/manifest/3000.d2.jsonl` - lines 3001-4000
-- `/:project_id/manifest/4000.d2.jsonl` - lines 4001-5000
-- `/:project_id/manifest/5000.d2.jsonl` - lines 5001-6000
-- `/:project_id/manifest/6000.d2.jsonl` - lines 6001-7000
+- `/:project_id/manifest/2000.d2.jsonl` - lines 1001-2000
+- `/:project_id/manifest/3000.d2.jsonl` - lines 2001-3000
+- `/:project_id/manifest/4000.d2.jsonl` - lines 3001-4000
+- `/:project_id/manifest/5000.d2.jsonl` - lines 4001-5000
+- `/:project_id/manifest/6000.d2.jsonl` - lines 5001-6000
 - `/:project_id/manifest/6317.d2.jsonl` - lines 6001-6317
 
 ### Incremental Update 1

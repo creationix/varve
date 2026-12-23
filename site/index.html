@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>D2: JSON you only add to</title>
+<meta name="description" content="A JSON Lines format where a new version of a large document is a few more lines at the end, and a reader parses only the lines it needs.">
+</head>
+<body class="fanfold">
+<header class="bar">
+  <a class="brand" href="/"><img src="/icons/mark.svg" alt="" width="32" height="32">D2</a>
+  <nav><a href="/convert">Converter</a><a href="/format.md">Format</a><a href="https://github.com/creationix/d2">GitHub</a></nav>
+</header>
+<main class="home">
+  <section class="intro">
+    <h1>JSON you only add to</h1>
+    <p>D2 puts a document on numbered lines that point to each other. A new version is a few more lines at the end, so every line you've already sent, cached or stored stays good.</p>
+    <p class="actions"><a class="button" href="/convert">Convert a document</a> <a href="/format.md">Read the format</a></p>
+  </section>
+
+  <section aria-labelledby="try-title">
+    <h2 id="try-title">Change the document, see what gets added</h2>
+    <textarea id="try" rows="5" spellcheck="false" autocomplete="off" autocapitalize="off" aria-labelledby="try-title"></textarea>
+    <div class="tools printed">
+      <div class="tabs" id="versions" role="radiogroup" aria-label="Version to look at"></div>
+      <button type="button" id="keep"></button>
+    </div>
+    <p id="size" class="size" role="status"></p>
+    <div class="paper" id="paper"></div>
+    <p id="said" class="said">The underlined numbers are pointers. Point at one, or tap it, to see the line it means. Faded lines aren't used by the version you're looking at.</p>
+  </section>
+
+  <section>
+    <h2>A number is a line</h2>
+    <p>Inside a list or an object, a number always means “the value on that line”. A real number gets a line of its own. When a list starts with a negative number, that line holds the keys, and the rest of the list is the values.</p>
+    <p>The last line is the root. To read one value, start there and follow the pointers. You never parse the lines you don't visit.</p>
+  </section>
+
+  <section>
+    <h2>Old files never change</h2>
+    <p>Store the lines in files of a fixed size, each named for its last line. Here's a manifest that started at 6,317 lines and was updated twice, with 1,000 lines to a file.</p>
+    <table class="files">
+      <thead><tr><th scope="col">Version</th><th scope="col">Lines added</th><th scope="col">Root</th><th scope="col">Files to fetch</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">First upload</th><td>6,317</td><td>6317</td><td><code>1000</code> to <code>6000</code>, and <code>6317</code></td></tr>
+        <tr><th scope="row">Update 1</th><td>423</td><td>6740</td><td><code>6740</code></td></tr>
+        <tr><th scope="row">Update 2</th><td>833</td><td>7573</td><td><code>7000</code> and <code>7573</code></td></tr>
+      </tbody>
+    </table>
+    <p>Any file can be cached forever. Switching to another version, or rolling back, means changing one number: the line of the root.</p>
+  </section>
+
+  <section>
+    <h2>When to use something else</h2>
+    <p>If a document is small, or you always read all of it, plain JSON with compression is simpler. If you want repeats removed from a single document, try <a href="https://ddj.revision.site">dd-json</a>. D2 is for large data that's published again and again, such as deployment manifests on a CDN.</p>
+  </section>
+
+  <section>
+    <h2>Use it</h2>
+    <p>D2 is a proof of concept: <a href="https://github.com/creationix/d2/blob/main/d2.ts">one TypeScript file</a> with no dependencies. Copy it into your project.</p>
+    <pre>import { decode, encode } from './d2.ts'
+
+const first = encode({ version: 1, files: ['a.js', 'b.js'] })
+decode(first).version // 1
+
+// Appends only the lines the new version needs
+const second = encode({ version: 2, files: ['a.js', 'b.js'] }, { base: first })
+
+// The first version is still there, at its root's line
+decode(second, first.split('\n').length).version // 1</pre>
+  </section>
+</main>
+<footer class="foot">Made by <a href="https://creationix.com">Tim Caswell</a>. <span id="version"></span></footer>
+<script type="module" src="/home.js"></script>
+</body>
+</html>
